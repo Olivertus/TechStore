@@ -407,9 +407,9 @@ FROM pedido
 WHERE fecha BETWEEN '2026-06-01' AND '2026-07-31';
 
 -- C16. MATCH ... AGAINST: productos cuya descripción contiene "portátil".
---      Usa el índice FULLTEXT idxproductodescripcion. Con la collation
---      predeterminada de MySQL 8 (ai, accent insensitive) también encuentra
---      las palabras sin tilde.
+--      Usa el índice FULLTEXT idxproductodescripcion. La búsqueda distingue
+--      tildes: 'portatil' sin tilde no devuelve resultados, por eso la palabra
+--      debe escribirse igual que en la descripción.
 --      Resultado esperado: Laptop Lenovo IdeaPad y MacBook Air M3.
 SELECT id, nombre, descripcion
 FROM producto
