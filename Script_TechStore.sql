@@ -80,17 +80,30 @@ ALTER TABLE cliente
   ADD COLUMN telefono VARCHAR(20) NULL AFTER email;
 
 -- A4. Índices.
--- Simple: los clientes se buscan por ciudad (filtros tipo WHERE ciudad = ...).
+-- Simple:  Las consultas filtran clientes por ciudad (WHERE ciudad = 'Bucaramanga').
+--     Sin índice, MySQL revisa todas las filas de cliente. Con el índice,
+--     localiza directamente las que coinciden. Es un índice simple porque
+--     usa una sola columna.
 CREATE INDEX idxclienteciudad ON cliente (ciudad);
 
--- Único: no pueden repetirse correos. Además acelera la búsqueda por email.
+-- Único: El email identifica a cada cliente, así que no pueden repetirse dos
+--     correos. UNIQUE hace que el motor rechace duplicados, sin depender de
+--     que la aplicación lo valide. Además, buscar un cliente por su email
+--     también se beneficia del índice.
 CREATE UNIQUE INDEX idxclienteemail ON cliente (email);
 
--- Compuesto: los reportes filtran por rango de fechas y por estado.
---   La columna fecha va primero porque es la que se usa en los rangos.
+-- Compuesto: Combina dos columnas en un solo índice. El orden importa: la fecha va
+--     primero porque es la columna que se consulta por rangos (BETWEEN, >=, <=).
+--     Por la regla del prefijo izquierdo, este índice sirve para filtrar por
+--     fecha, o por fecha y estado, pero no sirve para filtrar solo por estado.
+--     Por eso es útil en reportes del tipo "pedidos entre dos fechas".
 CREATE INDEX idxpedidofecha_estado ON pedido (fecha, estado);
 
--- Texto completo: permite buscar palabras dentro de la descripción con MATCH ... AGAINST.
+-- Texto completo: Las descripciones son texto largo, y buscar una palabra con LIKE '%portátil%'
+--     obliga a revisar cada fila completa. Un índice FULLTEXT guarda las palabras
+--     y permite buscarlas con MATCH ... AGAINST. Ignora palabras muy comunes y
+--     exige una longitud mínima, así que sirve para buscar términos concretos,
+--     no frases exactas.
 CREATE FULLTEXT INDEX idxproductodescripcion ON producto (descripcion);
 
 -- A5. ¿Por qué no conviene crear un índice solo sobre pedido.estado?
