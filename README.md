@@ -90,7 +90,7 @@ La versión 8.0.16 es necesaria porque desde ella MySQL aplica las restricciones
 **Desde la línea de comandos:**
 
 ```bash
-mysql -u root -p < Script_TechStore_final.sql
+mysql -u root -p < Script_TechStore.sql
 ```
 
 El script puede ejecutarse varias veces sin errores, porque al inicio elimina la base `techstore` si existe y la vuelve a crear.
@@ -171,4 +171,4 @@ La vista `vista_clientes_publicos` se crea, se consulta, se modifica con `ALTER 
 
 ## Autor
 
-**Oliver Estivemsom Moreno Patiño** · [Campuslands] · 2026
+**Oliver Estivemsom Moreno Patiño** · Campuslands · 2026
